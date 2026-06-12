@@ -1,0 +1,229 @@
+# SciReC: Diagnostic Evaluation of Relational Reasoning in Multimodal Scientific Conversations with Adaptive Interaction
+
+This repo evaluates multimodal models on multi-turn textbook figure/relation
+questions. The evaluated model answers each question, and `scoring.py` judges
+the answer against ground truth.
+
+The dialogue inside one chapter/file is intentionally sequential because it
+uses chat history, seen images, memory questions, validation questions, and
+relation-specific grounding. For speed, use parallelism across independent JSON
+files/chapters.
+
+## Files
+
+- `generate_dynamic_dialogue.py`: Core sequential evaluation driver.
+- `evaluate_local_vlm.py`: OpenAI-compatible local VLM client used with vLLM.
+- `run_all_vlm_evals.sh`: Starts one vLLM server per model and runs evaluation.
+- `run_parallel_dynamic_dialogue.py`: Parallelizes across independent JSON trios.
+- `.env.example`: Environment template.
+- `DEEPSEEK_VL_LEGACY_SETUP.md`: Setup notes for old non-vLLM DeepSeek-VL.
+
+## Input Layout
+
+The evaluator expects three JSON sources. Each source can be either a single
+JSON file or a directory of JSON files:
+
+- Knowledge questions: `--k`
+- Visual questions: `--v`
+- Relation questions: `--r`
+
+For directory runs, all three arguments must be directories and files are
+matched by stem:
+
+```text
+knowledge/chapter_01.json
+visual/chapter_01.json
+relation/chapter_01.json
+```
+
+Figures are read from `--f`, defaulting to `figures`.
+
+## Environment
+
+Create a local env file:
+
+```bash
+cp .env.example .env
+```
+
+Useful defaults for one A100 80GB:
+
+```bash
+EXTRA_VLLM_ARGS="--gpu-memory-utilization 0.9 --dtype bfloat16"
+RUNNER_JOBS="1"
+```
+
+Use `RUNNER_JOBS="2"` after a baseline run if vLLM and the scorer are stable.
+
+The runner automatically loads `.env`. You can override it with:
+
+```bash
+./run_all_vlm_evals.sh ... --env-file path/to/env
+```
+
+Or disable env loading:
+
+```bash
+./run_all_vlm_evals.sh ... --no-env-file
+```
+
+## Supported Models
+
+List model aliases:
+
+```bash
+python3 generate_dynamic_dialogue.py --list-models
+```
+
+Default vLLM-backed models in `run_all_vlm_evals.sh`:
+
+```text
+Qwen3.5-9B
+Qwen2.5-VL-7B
+Qwen2.5-VL-32B            reasoning-strengthened
+InternVL3
+InternVL3.5-14B           reasoning-oriented
+DeepSeek-VL2-Tiny
+DeepSeek-VL2-Small          MoE, 16.1B total / 2.8B active
+Llama 4
+Gemma3-27B
+Gemma4-26B-A4B            MoE, ~4B active
+Mistral 3
+LLaVA
+Molmo2-8B
+MiniCPM-V-4.5             reasoning-oriented
+GLM-4.1V-9B-Thinking      reasoning model
+Phi-4-reasoning-vision-15B reasoning model
+```
+
+The older `deepseek-ai/deepseek-vl-7b-chat` path is not vLLM-backed here. Use
+`--include-legacy-deepseek` only after following `DEEPSEEK_VL_LEGACY_SETUP.md`.
+
+## Run All vLLM Models
+
+```bash
+./run_all_vlm_evals.sh \
+  --k path/to/knowledge_dir \
+  --v path/to/visual_dir \
+  --r path/to/relation_dir \
+  --f path/to/figures \
+  --outdir model_answers
+```
+
+This script starts a vLLM server for one model, waits for it to become ready,
+runs evaluation, stops the server, and then moves to the next model.
+
+## Run Selected Models
+
+```bash
+./run_all_vlm_evals.sh \
+  --k path/to/knowledge_dir \
+  --v path/to/visual_dir \
+  --r path/to/relation_dir \
+  --f path/to/figures \
+  --models "InternVL3,DeepSeek-VL2-Tiny,LLaVA"
+```
+
+You can also set the same subset in `.env`:
+
+```bash
+MODELS="InternVL3,DeepSeek-VL2-Tiny,LLaVA"
+```
+
+## Parallel File-Level Evaluation
+
+To process multiple independent JSON trios concurrently for each model:
+
+```bash
+./run_all_vlm_evals.sh \
+  --k path/to/knowledge_dir \
+  --v path/to/visual_dir \
+  --r path/to/relation_dir \
+  --f path/to/figures \
+  --models "InternVL3" \
+  --jobs 2
+```
+
+For one A100 80GB, start with `--jobs 1` or `--jobs 2`. Try `--jobs 4` only if
+GPU utilization is low and the scorer is not rate-limiting.
+
+You can also run the parallel driver directly against an already-running vLLM
+server:
+
+```bash
+LOCAL_VLM_BASE_URL="http://127.0.0.1:8000/v1" \
+python3 run_parallel_dynamic_dialogue.py \
+  --k path/to/knowledge_dir \
+  --v path/to/visual_dir \
+  --r path/to/relation_dir \
+  --f path/to/figures \
+  --model InternVL3 \
+  --outdir model_answers \
+  --jobs 2
+```
+
+## Single Model / Files Or Directories
+
+If you already have a vLLM server running:
+
+```bash
+LOCAL_VLM_BASE_URL="http://127.0.0.1:8000/v1" \
+python3 generate_dynamic_dialogue.py \
+  --k path/to/knowledge.json \
+  --v path/to/visual.json \
+  --r path/to/relation.json \
+  --f path/to/figures \
+  --model InternVL3 \
+  --outdir model_answers
+```
+
+The same command also accepts directories. In that mode, relation JSON files
+drive the run, and matching knowledge/visual files are found by filename stem:
+
+```bash
+LOCAL_VLM_BASE_URL="http://127.0.0.1:8000/v1" \
+python3 generate_dynamic_dialogue.py \
+  --k path/to/knowledge_dir \
+  --v path/to/visual_dir \
+  --r path/to/relation_dir \
+  --f path/to/figures \
+  --model InternVL3 \
+  --outdir model_answers
+```
+
+## Outputs
+
+Results are separated by model:
+
+```text
+model_answers/
+  InternVL3/
+    chapter_01_transcript_InternVL3.json
+    chapter_01_relation_scores_InternVL3.json
+    vllm_logs/
+  LLaVA/
+    chapter_01_transcript_LLaVA.json
+    chapter_01_relation_scores_LLaVA.json
+    vllm_logs/
+```
+
+Transcript files contain every asked question, model answer, ground truth,
+score, and justification. Relation score files summarize relation-level scores
+and fallback grounding/memory scores.
+
+## Scoring
+
+`scoring.py` currently uses Claude via Bedrock-style configuration inside the
+file. Make sure the scoring credentials/model configuration are valid before
+starting long runs. If scoring is slow or rate-limited, increasing `--jobs` may
+not improve total runtime.
+
+## Troubleshooting
+
+- If vLLM fails to start, inspect `model_answers/<model>/vllm_logs/*.log`.
+- If outputs are missing for a chapter, check whether knowledge/visual/relation
+  JSON filenames have matching stems.
+- If runs are slow, first confirm whether vLLM generation or scoring is the
+  bottleneck.
+- If using raw served model IDs with `/`, output folders are sanitized, e.g.
+  `OpenGVLab/InternVL3-9B` becomes `OpenGVLab_InternVL3-9B`.

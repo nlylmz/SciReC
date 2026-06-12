@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relation-reasoning-neurips-26"
+version = "0.1.0"
+description = "Multimodal relational reasoning evaluation for textbook figures."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "boto3>=1.39.0",
+  "openai>=1.0.0",
+  "pillow>=10.0.0",
+  "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "ipython>=8.0.0",
+]
+vllm = [
+  "vllm>=0.8.0",
+]
+legacy-deepseek = [
+  "torch",
+  "transformers>=4.38.0",
+]
+molmo-transformers = [
+  "torch",
+  "transformers>=4.57.1",
+  "einops",
+  "torchvision",
+  "accelerate",
+  "decord2",
+  "molmo_utils",
+]
+
+[tool.setuptools]
+py-modules = [
+  "evaluate_deepseek_vl_legacy",
+  "evaluate_local_vlm",
+  "evaluate_molmo_transformers",
+  "evaluate_modelQwen",
+  "generate_dynamic_dialogue",
+  "run_parallel_dynamic_dialogue",
+  "scoring",
+]
