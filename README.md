@@ -1,4 +1,5 @@
-# SciReC: Diagnostic Evaluation of Relational Reasoning in Multimodal Scientific Conversations with Adaptive Interaction
+# SciReC: Diagnostic Evaluation of Multimodal Multi-Turn Relational Reasoning with Adaptive Interaction
+
 
 This repo evaluates multimodal models on multi-turn textbook figure/relation
 questions. The evaluated model answers each question, and `scoring.py` judges
