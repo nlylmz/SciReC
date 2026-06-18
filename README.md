@@ -1,3 +1,4 @@
+
 # SciReC: Diagnostic Evaluation of Multimodal Multi-Turn Relational Reasoning with Adaptive Interaction
 
 [![Paper](https://img.shields.io/badge/Paper-SciReC-blue)]() 
@@ -11,7 +12,7 @@ Relational reasoning requires the process of perceptual understanding, comparing
 
 ---
 
-<img src="https://github.com/user-attachments/assets/14665ada-a2d3-45c6-b05f-db19c46b4807" width="800" />
+<img src="https://github.com/user-attachments/files/29104596/relation_type-4.1.pdf" width="800" />
 
 ## 💡 Highlights  
 - 🔥 **Academic context**: Instead of daily-life conversations, SciReC focuses on university-level subject contexts, including physics, biology, and chemistry, shifting dialogue questions from general settings to knowledge-based domains.
