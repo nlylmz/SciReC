@@ -11,6 +11,12 @@ Relational reasoning requires the process of perceptual understanding, comparing
 
 ---
 
+## 💡 Highlights  
+- 🔥 **Academic context**: Instead of daily-life conversations, SciReC focuses on university-level subject contexts, including physics, biology, and chemistry, shifting dialogue questions from general settings to knowledge-based domains.
+- 🔥 **Adaptive multimodal dialogue**: Unlike prior datasets, our benchmark adjusts the conversation flow according to the models’ evaluated output, which determines the context of the questions. Instead of offline conversations, it provides a dynamic structure that allows flexibility in both the number of images and the number of conversational turns.
+- 🔥 **Diagnostic error analysis**: Besides evaluating the model’s relational reasoning capability, we also assess the models’ knowledge gap, visual understanding, and memory retention abilities. These evaluation categories support a diagnostic approach by identifying the underlying causes of failures in relational reasoning tasks. 
+---
+
 ## 🔧 Usage 
 
 This repo evaluates multimodal models on multi-turn textbook figure/relation
