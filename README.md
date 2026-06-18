@@ -160,6 +160,15 @@ runs evaluation, stops the server, and then moves to the next model.
   --f path/to/figures \
   --models "InternVL3,DeepSeek-VL2-Tiny,LLaVA"
 ```
+Example run: 
+```bash
+./run_all_vlm_evals.sh \
+  --k knowledge_questions/Organic_Chemistry \
+  --v visual_questions/Organic_Chemistry \
+  --r relational_questions/Organic_Chemistry \
+  --f figures/Organic_Chemistry \
+  --models InternVL3
+```
 
 You can also set the same subset in `.env`:
 
