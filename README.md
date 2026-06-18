@@ -11,6 +11,8 @@ Relational reasoning requires the process of perceptual understanding, comparing
 
 ---
 
+<img src="https://github.com/user-attachments/assets/14665ada-a2d3-45c6-b05f-db19c46b4807" width="800" />
+
 ## 💡 Highlights  
 - 🔥 **Academic context**: Instead of daily-life conversations, SciReC focuses on university-level subject contexts, including physics, biology, and chemistry, shifting dialogue questions from general settings to knowledge-based domains.
 - 🔥 **Adaptive multimodal dialogue**: Unlike prior datasets, our benchmark adjusts the conversation flow according to the models’ evaluated output, which determines the context of the questions. Instead of offline conversations, it provides a dynamic structure that allows flexibility in both the number of images and the number of conversational turns.
