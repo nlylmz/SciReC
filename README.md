@@ -12,7 +12,8 @@ Relational reasoning requires the process of perceptual understanding, comparing
 
 ---
 
-<img src="https://github.com/user-attachments/files/29104596/relation_type-4.1.pdf" width="800" />
+[relation_type-4.1.pdf](https://github.com/user-attachments/files/29104671/relation_type-4.1.pdf)
+
 
 ## 💡 Highlights  
 - 🔥 **Academic context**: Instead of daily-life conversations, SciReC focuses on university-level subject contexts, including physics, biology, and chemistry, shifting dialogue questions from general settings to knowledge-based domains.
