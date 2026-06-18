@@ -11,10 +11,6 @@
 Relational reasoning requires the process of perceptual understanding, comparing, and integrating the underlying relationships between concepts. This ability consists of multiple categories, such as analogical, structural, and cause-effect, each capturing a different aspect of higher-order understanding. To examine the performance of multimodal large language models (MLLM) on these relational inference tasks, we developed SciReC, a model-adaptive multimodal academic dialog benchmark. As the relational reasoning process involves multiple representations and various factors (visual understanding, exhibiting knowledge, and memory recall), we propose DMRA, a deficit-based diagnostic framework that quantifies the contribution of these components to identify the primary cause of unsuccessful cases. Claude 4.6 achieved the best performance on the overall relational score with 73%, followed by GPT 5.4 with 68%. Performance trends indicate that open-source models achieve their lowest scores on spatial relations, while proprietary models struggle more with hierarchical and sequential relations. Across domains, model performance is lowest on Astronomy and highest on Psychology. The results of DMRA reveal that relational reasoning is the primary source of error across all models, followed by memory limitations.
 
 ---
-## Example Relational Reasoning Question
-<img width="1684" height="1035" alt="relation_type-4 1-1" src="https://github.com/user-attachments/assets/ec0fb5d2-509f-4c05-93fd-c4a1a5e8863e" />
-
-
 
 ## 💡 Highlights  
 - 🔥 **Academic context**: Instead of daily-life conversations, SciReC focuses on university-level subject contexts, including physics, biology, and chemistry, shifting dialogue questions from general settings to knowledge-based domains.
@@ -22,11 +18,19 @@ Relational reasoning requires the process of perceptual understanding, comparing
 - 🔥 **Diagnostic error analysis**: Besides evaluating the model’s relational reasoning capability, we also assess the models’ knowledge gap, visual understanding, and memory retention abilities. These evaluation categories support a diagnostic approach by identifying the underlying causes of failures in relational reasoning tasks. 
 ---
 
+## Example Relational Reasoning Question
+<img src="https://github.com/user-attachments/assets/ec0fb5d2-509f-4c05-93fd-c4a1a5e8863e" width="700" />
+
+## Results
+
+<img src="https://github.com/user-attachments/assets/fd11dbf2-f26f-4bb2-afea-907fb23b598e" width="700" />
+
+
 ## 🔧 Usage 
 
 This repo evaluates multimodal models on multi-turn textbook figure/relation
 questions. The evaluated model answers each question, and `scoring.py` judges
-the answer against ground truth.
+the answer against the ground truth.
 
 The dialogue inside one chapter/file is intentionally sequential because it
 uses chat history, seen images, memory questions, validation questions, and
