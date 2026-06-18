@@ -228,3 +228,16 @@ not improve total runtime.
   bottleneck.
 - If using raw served model IDs with `/`, output folders are sanitized, e.g.
   `OpenGVLab/InternVL3-9B` becomes `OpenGVLab_InternVL3-9B`.
+
+
+##  Analysis Results
+
+Running `DMRA_cause_analysis.py` generates a console report showing:
+
+- Overall accuracy.
+- Performance by relation type.
+- Performance by textbook domain.
+- Primary and secondary error causes.
+- The number of missing or unanswered predictions.
+
+The report provides a quick overview of model performance and common sources of errors.
