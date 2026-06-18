@@ -11,7 +11,8 @@ relation-specific grounding. For speed, use parallelism across independent JSON
 files/chapters.
 
 ## Files
-
+- `generate_visual_QA.py`: Create vision-based questions from the textbook.
+- `create_knowledge_QA.py`: Create knowledge questions from the textbook.
 - `generate_dynamic_dialogue.py`: Core sequential evaluation driver.
 - `evaluate_local_vlm.py`: OpenAI-compatible local VLM client used with vLLM.
 - `run_all_vlm_evals.sh`: Starts one vLLM server per model and runs evaluation.
