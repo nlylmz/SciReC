@@ -11,10 +11,11 @@ relation-specific grounding. For speed, use parallelism across independent JSON
 files/chapters.
 
 ## Files
-- `find_relations.py`: Extract relations from textbook, create relational, memory and memory validation questions
+- `find_relations.py`: Extract relations from the textbook, create relational, memory, and memory validation questions
 - `generate_visual_QA.py`: Create vision-based questions from the textbook.
 - `create_knowledge_QA.py`: Create knowledge questions from the textbook.
 - `generate_dynamic_dialogue.py`: Core sequential evaluation driver.
+- `DMRA_cause_analysis.py`: Generates a console report summarizing model performance.
 - `evaluate_local_vlm.py`: OpenAI-compatible local VLM client used with vLLM.
 - `run_all_vlm_evals.sh`: Starts one vLLM server per model and runs evaluation.
 - `run_parallel_dynamic_dialogue.py`: Parallelizes across independent JSON trios.
