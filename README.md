@@ -1,5 +1,17 @@
 # SciReC: Diagnostic Evaluation of Multimodal Multi-Turn Relational Reasoning with Adaptive Interaction
 
+[![Paper](https://img.shields.io/badge/Paper-MentalBlackboard-blue)]() 
+[![Homepage](https://img.shields.io/badge/Website-MentalBlackboard-green)](https://mentalblackboard.github.io/) 
+[![Huggingface](https://img.shields.io/badge/Benchmark-MentalBlackboard-orange)](https://huggingface.co/datasets/nlylmz/SciReC)
+
+[Nilay Yilmaz](https://www.linkedin.com/in/nilay-yilmaz/) | Naga Sai Abhiram Kusumba | Stella Wenxing Liu | Yezhou Yang 
+
+---
+Relational reasoning requires the process of perceptual understanding, comparing, and integrating the underlying relationships between concepts. This ability consists of multiple categories, such as analogical, structural, and cause-effect, each capturing a different aspect of higher-order understanding. To examine the performance of multimodal large language models (MLLM) on these relational inference tasks, we developed SciReC, a model-adaptive multimodal academic dialog benchmark. As the relational reasoning process involves multiple representations and various factors (visual understanding, exhibiting knowledge, and memory recall), we propose DMRA, a deficit-based diagnostic framework that quantifies the contribution of these components to identify the primary cause of unsuccessful cases. Claude 4.6 achieved the best performance on the overall relational score with 73%, followed by GPT 5.4 with 68%. Performance trends indicate that open-source models achieve their lowest scores on spatial relations, while proprietary models struggle more with hierarchical and sequential relations. Across domains, model performance is lowest on Astronomy and highest on Psychology. The results of DMRA reveal that relational reasoning is the primary source of error across all models, followed by memory limitations.
+
+---
+
+## 🔧 Usage 
 
 This repo evaluates multimodal models on multi-turn textbook figure/relation
 questions. The evaluated model answers each question, and `scoring.py` judges
@@ -9,6 +21,21 @@ The dialogue inside one chapter/file is intentionally sequential because it
 uses chat history, seen images, memory questions, validation questions, and
 relation-specific grounding. For speed, use parallelism across independent JSON
 files/chapters.
+
+### Benchmark
+
+The SciReC dataset is hosted on HuggingFace. You can access the benchmark data using the following codes.
+
+```python
+from datasets import load_dataset
+
+visual = load_dataset("nlylmz/SciReC", "visual", split="train")
+knowledge = load_dataset("nlylmz/SciReC", "knowledge", split="train")
+relational = load_dataset("nlylmz/SciReC", "relational", split="train")
+memory = load_dataset("nlylmz/SciReC", "memory", split="train")
+memory_validation = load_dataset("nlylmz/SciReC", "memory_validation", split="train")
+```
+
 
 ## Files
 - `find_relations.py`: Extract relations from the textbook, create relational, memory, and memory validation questions
