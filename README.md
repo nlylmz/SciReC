@@ -11,6 +11,7 @@ relation-specific grounding. For speed, use parallelism across independent JSON
 files/chapters.
 
 ## Files
+- `find_relations.py`: Extract relations from textbook, create relational, memory and memory validation questions
 - `generate_visual_QA.py`: Create vision-based questions from the textbook.
 - `create_knowledge_QA.py`: Create knowledge questions from the textbook.
 - `generate_dynamic_dialogue.py`: Core sequential evaluation driver.
