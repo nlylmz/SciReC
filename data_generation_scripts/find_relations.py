@@ -16,7 +16,7 @@ import glob
 import re
 
 from convert_fig_names import transform_figure_label, replace_figures_in_text, reduce_book_title
-from gy import source_text_to_gt
+from process_ground_truth_relations import source_text_to_gt
 from generate_relation_QA_with_template import create_questions
 
 
