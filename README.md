@@ -68,9 +68,9 @@ For directory runs, all three arguments must be directories and files are
 matched by stem:
 
 ```text
-knowledge/knowledge_dir
-visual/visual_dir
-relation/relation_dir
+knowledge/knowledge_textbook_folder
+visual/visual_textbook_folder
+relation/relation_textbook_folder
 ```
 
 Figures are read from `--f`, defaulting to `figures`.
