@@ -1,8 +1,8 @@
 # SciReC: Diagnostic Evaluation of Multimodal Multi-Turn Relational Reasoning with Adaptive Interaction
 
-[![Paper](https://img.shields.io/badge/Paper-MentalBlackboard-blue)]() 
-[![Homepage](https://img.shields.io/badge/Website-MentalBlackboard-green)](https://mentalblackboard.github.io/) 
-[![Huggingface](https://img.shields.io/badge/Benchmark-MentalBlackboard-orange)](https://huggingface.co/datasets/nlylmz/SciReC)
+[![Paper](https://img.shields.io/badge/Paper-SciReC-blue)]() 
+[![Homepage](https://img.shields.io/badge/Website-SciReC-green)](https://mentalblackboard.github.io/) 
+[![Huggingface](https://img.shields.io/badge/Benchmark-SciReC-orange)](https://huggingface.co/datasets/nlylmz/SciReC)
 
 [Nilay Yilmaz](https://www.linkedin.com/in/nilay-yilmaz/) | Naga Sai Abhiram Kusumba | Stella Wenxing Liu | Yezhou Yang 
 
