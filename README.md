@@ -299,4 +299,13 @@ The report provides a quick overview of model performance and common sources of 
 ## 🖋️ Citation  
 
 ```
+@misc{yilmaz2026scirecdiagnosticevaluationmultimodal,
+      title={SciReC: Diagnostic Evaluation of Multimodal, Multi-Turn Relational Reasoning with Adaptive Interaction}, 
+      author={Nilay Yilmaz and Naga Sai Abhiram Kusumba and Stella Wenxing Liu and Yezhou Yang},
+      year={2026},
+      eprint={2608.27461},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2608.27461}, 
+}
 ```
